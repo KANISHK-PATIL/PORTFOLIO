@@ -170,9 +170,8 @@ export const CONTACT_LINKS = [
   {
     id: 'resume',
     label: 'RESUME',
-    value: '[RESUME_URL]',
+    value: 'https://docs.google.com/document/d/1BYGfzuVSrY3poNQk5xQTHzNGZ89Cw7EA/edit?usp=drive_link&ouid=105039577219804026089&rtpof=true&sd=true',
     href: '#contact',
-    placeholderNote: 'https://docs.google.com/document/d/1BYGfzuVSrY3poNQk5xQTHzNGZ89Cw7EA/edit?usp=drive_link&ouid=105039577219804026089&rtpof=true&sd=true',
     external: true,
   },
 ];
