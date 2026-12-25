@@ -1,0 +1,60 @@
+.bg-audio {
+  position: fixed;
+  bottom: clamp(14px, 2.2vw, 24px);
+  right: clamp(14px, 2.2vw, 24px);
+  z-index: 105;
+}
+
+.bg-audio__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.85rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.bg-audio__btn:hover,
+.bg-audio__btn.is-playing {
+  background: var(--crimson);
+  color: var(--paper);
+  transform: translate(-1px, -1px);
+}
+
+.bg-audio__bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.bg-audio__bars i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  background: currentColor;
+}
+
+.bg-audio__btn.is-playing .bg-audio__bars i:nth-child(1) {
+  animation: eq-bar 0.7s ease-in-out infinite;
+}
+.bg-audio__btn.is-playing .bg-audio__bars i:nth-child(2) {
+  animation: eq-bar 0.55s ease-in-out 0.15s infinite;
+}
+.bg-audio__btn.is-playing .bg-audio__bars i:nth-child(3) {
+  animation: eq-bar 0.65s ease-in-out 0.3s infinite;
+}
+
+@keyframes eq-bar {
+  0%, 100% { height: 3px; }
+  50% { height: 12px; }
+}
