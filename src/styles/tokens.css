@@ -1,0 +1,34 @@
+:root {
+  /* Strict Graphic-Novel Palette */
+  --crimson: #d7140e;
+  --crimson-deep: #960b07;
+  --ink: #0b0908;
+  --ink-soft: #1f1b19;
+  --paper: #efeae0;
+  --paper-aged: #e2dacb;
+  --paper-shadow: #cfc4b0;
+
+  /* Interactive Accent Colors ONLY */
+  --cyan: #2aa9e0;
+  --green: #62d26f;
+  --yellow: #f2d21b;
+
+  /* Typography */
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Depth Layers */
+  --z-bg: 1;
+  --z-mid: 10;
+  --z-shelf: 20;
+  --z-bottles: 30;
+  --z-pour-svg: 40;
+  --z-tumbler: 45;
+  --z-hand: 50;
+  --z-frame: 60;
+  --z-ui: 70;
+  --z-dossier: 120;
+  --z-cursor: 200;
+}
