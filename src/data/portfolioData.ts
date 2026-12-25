@@ -172,7 +172,7 @@ export const CONTACT_LINKS = [
     label: 'RESUME',
     value: '[RESUME_URL]',
     href: '#contact',
-    placeholderNote: 'Placeholder: replace with actual Resume URL',
+    placeholderNote: 'https://docs.google.com/document/d/1BYGfzuVSrY3poNQk5xQTHzNGZ89Cw7EA/edit?usp=drive_link&ouid=105039577219804026089&rtpof=true&sd=true',
     external: true,
   },
 ];
