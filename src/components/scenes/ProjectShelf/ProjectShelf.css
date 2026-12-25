@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(4.75rem, 8vh, 5.5rem) clamp(1rem, 3.5vw, 3rem) clamp(1.5rem, 3vh, 2.25rem);
+  padding: clamp(4.75rem, 8vh, 5.5rem) clamp(1rem, 3.5vw, 3rem) clamp(2.5rem, 5.5vh, 4rem);
 }
 
 /* Layered Background Crimson Wall */
@@ -141,7 +141,7 @@
   position: absolute;
   left: 5%;
   right: 17%;
-  bottom: clamp(136px, 18vw, 198px);
+  bottom: clamp(152px, 19.5vw, 214px);
   z-index: var(--z-bottles);
   display: flex;
   align-items: flex-end;
@@ -320,7 +320,7 @@
 .shelf-tumbler {
   position: absolute;
   right: 7%;
-  bottom: clamp(126px, 16.8vw, 186px);
+  bottom: clamp(142px, 18.2vw, 202px);
   width: clamp(80px, 10vw, 120px);
   z-index: var(--z-tumbler);
   pointer-events: none;
@@ -375,8 +375,8 @@
   gap: 0.5rem;
   width: 100%;
   max-width: 1280px;
-  margin: 0.75rem auto 0;
-  padding-top: 0.25rem;
+  margin: 0 auto 0.75rem;
+  padding-top: 0;
 }
 
 .shelf-quick-btn {

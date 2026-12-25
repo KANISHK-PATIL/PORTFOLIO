@@ -427,11 +427,6 @@ export function ProjectShelf() {
         <h2 id="shelf-heading" className="shelf-scene__title">
           THE PROJECT SHELF
         </h2>
-        <p className="shelf-scene__hint">
-          {isTouch
-            ? 'Tap any bottle to pour its story'
-            : 'Hover to inspect · Click any bottle to pour'}
-        </p>
       </header>
 
       {/* Main Interactive Shelf Stage */}
