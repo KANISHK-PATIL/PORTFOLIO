@@ -610,28 +610,28 @@ export function ProjectShelf() {
         <div ref={handRef} className="shelf-hand" aria-hidden="true">
           <InkedHandSvg />
         </div>
+      </div>
 
-        {/* Project Index strip discovering all 6 projects */}
-        <div className="shelf-quick-strip" aria-label="Complete project index">
-          {PROJECTS.map((project) => (
-            <button
-              key={project.id}
-              type="button"
-              className="shelf-quick-btn"
-              style={{ '--quick-accent': project.accent } as React.CSSProperties}
-              onClick={() =>
-                project.onShelf ? handlePour(project) : setActiveProject(project)
-              }
-              data-cursor={project.onShelf ? 'POUR' : undefined}
-              data-cursor-accent={project.accent}
-            >
-              <span className="shelf-quick-btn__dot" />
-              <span>
-                {project.index} · {project.title}
-              </span>
-            </button>
-          ))}
-        </div>
+      {/* Project Index strip discovering all 7 projects — rendered cleanly below the shelf */}
+      <div className="shelf-quick-strip" aria-label="Complete project index">
+        {PROJECTS.map((project) => (
+          <button
+            key={project.id}
+            type="button"
+            className="shelf-quick-btn"
+            style={{ '--quick-accent': project.accent } as React.CSSProperties}
+            onClick={() =>
+              project.onShelf ? handlePour(project) : setActiveProject(project)
+            }
+            data-cursor={project.onShelf ? 'POUR' : undefined}
+            data-cursor-accent={project.accent}
+          >
+            <span className="shelf-quick-btn__dot" />
+            <span>
+              {project.index} · {project.title}
+            </span>
+          </button>
+        ))}
       </div>
 
       {/* Subtle ink splash tint before dossier opens */}
