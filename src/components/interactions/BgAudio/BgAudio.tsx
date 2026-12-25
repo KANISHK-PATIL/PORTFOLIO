@@ -18,32 +18,48 @@ export function BgAudio() {
     audio.volume = 0.28;
     audio.loop = true;
 
+    const removeUnlockListeners = () => {
+      window.removeEventListener('touchend', unlock);
+      window.removeEventListener('click', unlock);
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+
     const tryPlay = async () => {
       if (userMutedRef.current) return;
       try {
         await audio.play();
         setMissing(false);
         setPlaying(true);
+        removeUnlockListeners();
       } catch {
-        // Browser blocked autoplay until first gesture; retry on interaction
+        // Mobile/desktop browser blocked autoplay until a valid user gesture
         setPlaying(false);
       }
     };
 
-    tryPlay();
-
     const unlock = () => {
-      if (!userMutedRef.current && audio.paused) {
-        tryPlay();
+      if (userMutedRef.current) {
+        removeUnlockListeners();
+        return;
+      }
+      if (audio.paused) {
+        void tryPlay();
+      } else {
+        removeUnlockListeners();
       }
     };
 
-    window.addEventListener('pointerdown', unlock, { once: true, passive: true });
-    window.addEventListener('keydown', unlock, { once: true });
+    void tryPlay();
+
+    // iOS Safari & Android Chrome often require touchend/click rather than pointerdown
+    window.addEventListener('touchend', unlock, { passive: true });
+    window.addEventListener('click', unlock, { passive: true });
+    window.addEventListener('pointerdown', unlock, { passive: true });
+    window.addEventListener('keydown', unlock);
 
     return () => {
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
+      removeUnlockListeners();
     };
   }, []);
 
@@ -75,6 +91,7 @@ export function BgAudio() {
         ref={audioRef}
         src="/assets/audio/background.mp3"
         preload="none"
+        playsInline
         onError={() => setMissing(true)}
       />
       <button
