@@ -1,0 +1,525 @@
+.shelf-scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--crimson);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(5rem, 8vh, 6.25rem) clamp(1rem, 3.5vw, 3rem) clamp(2rem, 4vh, 3rem);
+}
+
+/* Layered Background Crimson Wall */
+.shelf-scene__bg-wrap {
+  position: absolute;
+  inset: -24px;
+  z-index: var(--z-bg);
+  pointer-events: none;
+}
+
+.shelf-scene__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.03);
+}
+
+.shelf-scene__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 110, 80, 0.08), transparent 45%),
+    radial-gradient(circle at 50% 50%, transparent 48%, rgba(11, 9, 8, 0.62) 100%);
+}
+
+/* Graphic-novel torn aged-paper perimeter border */
+.shelf-scene__paper-frame {
+  position: absolute;
+  inset: clamp(8px, 1.4vw, 18px);
+  z-index: var(--z-frame);
+  pointer-events: none;
+  border: 3px solid var(--ink);
+  box-shadow:
+    inset 0 0 0 6px var(--paper),
+    inset 0 0 0 9px var(--ink),
+    0 0 0 18px var(--paper);
+  opacity: 0.94;
+}
+
+/* Scene Editorial Header */
+.shelf-scene__header {
+  position: relative;
+  z-index: var(--z-ui);
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.shelf-scene__chapter {
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 0.22rem 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.shelf-scene__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.4vw, 4.7rem);
+  line-height: 0.94;
+  letter-spacing: 0.025em;
+  color: var(--paper);
+  text-shadow:
+    4px 4px 0 var(--ink),
+    -1px -1px 0 var(--ink);
+}
+
+.shelf-scene__hint {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: rgba(11, 9, 8, 0.72);
+  padding: 0.28rem 0.7rem;
+  border-left: 3px solid var(--paper);
+}
+
+/* Main Interactive Stage */
+.shelf-stage {
+  position: relative;
+  z-index: var(--z-shelf);
+  width: min(1160px, 100%);
+  height: clamp(390px, 56vh, 520px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Global SVG Pour Stream */
+.shelf-pour-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-pour-svg);
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Hand-inked Wooden Shelf */
+.shelf-wood-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: min(1120px, 104%);
+  z-index: var(--z-shelf);
+  pointer-events: none;
+}
+
+.shelf-wood-img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 26px 26px rgba(11, 9, 8, 0.72));
+}
+
+/* Bottle Row positioned accurately on the flat top plane of the shelf */
+.shelf-bottles {
+  position: absolute;
+  left: 5%;
+  right: 17%;
+  bottom: clamp(160px, 21vw, 224px);
+  z-index: var(--z-bottles);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(0.25rem, 1vw, 0.9rem);
+  pointer-events: none;
+}
+
+.bottle-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+/* Hover Editorial Title Tag */
+.bottle-caption {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translate(-50%, 8px);
+  opacity: 0;
+  pointer-events: none;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 0.35rem 0.75rem;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 60;
+}
+
+.bottle-caption::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tag-accent);
+  border: 1.5px solid var(--ink);
+}
+
+.bottle-caption.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.bottle-caption__idx {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.72;
+}
+
+.bottle-caption__name {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Interactive Bottle Button */
+.bottle-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: center 75%;
+  will-change: transform;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bottle-visual {
+  position: relative;
+  display: block;
+}
+
+.bottle-img {
+  width: auto;
+  height: clamp(135px, 18vw, 225px);
+  display: block;
+  filter: drop-shadow(6px 10px 8px rgba(11, 9, 8, 0.45));
+  transition: filter 0.28s ease;
+}
+
+.bottle-btn:hover .bottle-img,
+.bottle-btn:focus-visible .bottle-img {
+  filter: drop-shadow(10px 18px 14px rgba(11, 9, 8, 0.58));
+}
+
+/* Priority hero bottles slightly taller */
+.bottle-btn--chitra-saathi .bottle-img,
+.bottle-btn--assessment .bottle-img,
+.bottle-btn--aurum .bottle-img {
+  height: clamp(150px, 21vw, 252px);
+}
+
+.bottle-btn--chitra-saathi .bottle-img {
+  filter: hue-rotate(140deg) saturate(1.25) drop-shadow(6px 10px 8px rgba(11, 9, 8, 0.45));
+}
+
+.bottle-btn--aurum .bottle-img {
+  filter: hue-rotate(-75deg) saturate(1.3) drop-shadow(6px 10px 8px rgba(11, 9, 8, 0.45));
+}
+
+.bottle-btn--wispr .bottle-img {
+  filter: hue-rotate(145deg) saturate(1.1) drop-shadow(6px 10px 8px rgba(11, 9, 8, 0.45));
+}
+
+.bottle-btn--campushub .bottle-img {
+  filter: hue-rotate(-65deg) saturate(1.15) drop-shadow(6px 10px 8px rgba(11, 9, 8, 0.45));
+}
+
+/* Cast contact shadow on the wooden shelf surface */
+.bottle-shadow {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82%;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(11, 9, 8, 0.72), transparent 72%);
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.bottle-btn:hover .bottle-shadow {
+  transform: translateX(-50%) scaleX(0.86);
+  opacity: 0.45;
+}
+
+/* HTML-rendered label text placed directly onto each bottle's blank cream paper label */
+.bottle-html-label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  color: var(--ink);
+  padding: 2px;
+}
+
+.bottle-html-label__num {
+  font-family: var(--font-mono);
+  font-size: clamp(0.46rem, 0.72vw, 0.62rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.75;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.bottle-html-label__name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(0.44rem, 0.68vw, 0.64rem);
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+/* Empty Faceted Glass Tumbler */
+.shelf-tumbler {
+  position: absolute;
+  right: 7%;
+  bottom: clamp(148px, 19.5vw, 210px);
+  width: clamp(80px, 10vw, 120px);
+  z-index: var(--z-tumbler);
+  pointer-events: none;
+}
+
+.tumbler-shadow {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(11, 9, 8, 0.72), transparent 72%);
+}
+
+.tumbler-liquid-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.tumbler-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  opacity: 0.92;
+  mix-blend-mode: multiply;
+  filter: contrast(1.06) drop-shadow(6px 10px 8px rgba(11, 9, 8, 0.42));
+}
+
+/* Entering Hand Illustration */
+.shelf-hand {
+  position: absolute;
+  width: clamp(180px, 24vw, 310px);
+  z-index: var(--z-hand);
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 78% 46%;
+}
+
+/* Quick access strip under shelf */
+.shelf-quick-strip {
+  position: relative;
+  z-index: var(--z-ui);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.shelf-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.9rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.shelf-quick-btn:hover,
+.shelf-quick-btn:focus-visible {
+  background: var(--quick-accent);
+  transform: translate(-1px, -2px);
+}
+
+.shelf-quick-btn__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--quick-accent);
+  border: 1.5px solid var(--ink);
+}
+
+.shelf-quick-btn:hover .shelf-quick-btn__dot {
+  background: var(--paper);
+}
+
+/* Subtle accent flash layer right as ink splash opens the dossier */
+.shelf-ink-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Responsive Mobile Art Direction */
+@media (max-width: 768px) {
+  .shelf-scene {
+    min-height: 100svh;
+    padding: 4.5rem 1.15rem 2rem;
+    justify-content: flex-start;
+    gap: 1.25rem;
+  }
+
+  .shelf-scene__paper-frame {
+    inset: 6px;
+    box-shadow:
+      inset 0 0 0 4px var(--paper),
+      inset 0 0 0 6px var(--ink),
+      0 0 0 8px var(--paper);
+  }
+
+  .shelf-stage {
+    height: 360px;
+    margin-top: 0.5rem;
+  }
+
+  .shelf-wood-wrap {
+    bottom: 66px;
+    width: 106%;
+  }
+
+  .shelf-bottles {
+    left: 2%;
+    right: 22%;
+    bottom: 136px;
+    gap: 0.45rem;
+  }
+
+  .bottle-btn--climers .bottle-img {
+    height: 156px;
+  }
+
+  .bottle-btn--ecosphere .bottle-img {
+    height: 170px;
+  }
+
+  .bottle-btn--assessment .bottle-img {
+    height: 152px;
+  }
+
+  .bottle-html-label__name {
+    font-size: 0.38rem;
+  }
+
+  .bottle-html-label__num {
+    font-size: 0.36rem;
+  }
+
+  .shelf-tumbler {
+    right: 2%;
+    bottom: 132px;
+    width: 66px;
+  }
+
+  .shelf-quick-strip {
+    margin-top: auto;
+  }
+
+  .shelf-quick-btn {
+    font-size: 0.68rem;
+    padding: 0.38rem 0.7rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .shelf-stage {
+    height: 330px;
+  }
+
+  .shelf-wood-wrap {
+    bottom: 72px;
+  }
+
+  .shelf-bottles {
+    bottom: 112px;
+    right: 21%;
+  }
+
+  .bottle-btn--climers .bottle-img {
+    height: 138px;
+  }
+
+  .bottle-btn--ecosphere .bottle-img {
+    height: 152px;
+  }
+
+  .bottle-btn--assessment .bottle-img {
+    height: 134px;
+  }
+
+  .shelf-tumbler {
+    width: 56px;
+    bottom: 108px;
+  }
+}
