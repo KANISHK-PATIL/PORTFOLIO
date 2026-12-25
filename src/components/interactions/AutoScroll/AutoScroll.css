@@ -1,0 +1,33 @@
+.auto-scroll-btn {
+  position: fixed;
+  bottom: clamp(14px, 2.2vw, 24px);
+  left: clamp(14px, 2.2vw, 24px);
+  z-index: 105;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.auto-scroll-btn:hover,
+.auto-scroll-btn.is-active {
+  background: var(--crimson);
+  color: var(--paper);
+  transform: translate(-1px, -1px);
+}
+
+.auto-scroll-btn__icon {
+  font-size: 0.78rem;
+  line-height: 1;
+}
