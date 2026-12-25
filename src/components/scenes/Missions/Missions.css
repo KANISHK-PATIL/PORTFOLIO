@@ -1,0 +1,99 @@
+.missions-scene {
+  width: 100%;
+  background: var(--crimson);
+  color: var(--paper);
+  padding: clamp(5.5rem, 10vh, 7.5rem) clamp(1.25rem, 4vw, 4rem);
+}
+
+.missions-container {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+}
+
+.missions-header {
+  margin-bottom: 2.25rem;
+}
+
+.missions-chapter {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.26rem 0.7rem;
+  margin-bottom: 0.5rem;
+}
+
+.missions-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  line-height: 0.92;
+  text-shadow: 5px 5px 0 var(--ink);
+}
+
+.missions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.35rem;
+}
+
+.mission-card {
+  background: var(--paper);
+  color: var(--ink);
+  border: 3.5px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.mission-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.mission-code {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.2rem 0.55rem;
+}
+
+.mission-proj {
+  color: var(--crimson);
+}
+
+.mission-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 0.98;
+}
+
+.mission-dl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.mission-dl dt {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--crimson);
+}
+
+.mission-dl dd {
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: var(--ink-soft);
+}
