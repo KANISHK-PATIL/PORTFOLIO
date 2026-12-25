@@ -24,6 +24,7 @@ import { Contact } from './components/scenes/Contact/Contact';
 import { useReducedMotion } from './hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function App() {
   const reducedMotion = useReducedMotion();
@@ -48,12 +49,20 @@ export function App() {
 
     const onLock = () => lenis.stop();
     const onUnlock = () => lenis.start();
+    const onRefresh = () => ScrollTrigger.refresh();
     window.addEventListener('dossier:lock', onLock);
     window.addEventListener('dossier:unlock', onUnlock);
+    window.addEventListener('load', onRefresh);
+    window.addEventListener('orientationchange', onRefresh);
+
+    const refreshTimer = window.setTimeout(onRefresh, 350);
 
     return () => {
+      window.clearTimeout(refreshTimer);
       window.removeEventListener('dossier:lock', onLock);
       window.removeEventListener('dossier:unlock', onUnlock);
+      window.removeEventListener('load', onRefresh);
+      window.removeEventListener('orientationchange', onRefresh);
       gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;

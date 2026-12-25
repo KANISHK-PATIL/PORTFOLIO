@@ -35,6 +35,7 @@ export function Entrance({ onSkipToProjects }: EntranceProps) {
           pin: !isTouch,
           scrub: 0.65,
           anticipatePin: 1,
+          invalidateOnRefresh: true,
         },
       });
 
