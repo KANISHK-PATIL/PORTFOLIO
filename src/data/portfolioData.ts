@@ -156,22 +156,22 @@ export const CONTACT_LINKS = [
   {
     id: 'github',
     label: 'GITHUB',
-    value: 'github.com/KANISHK-PATIL',
+    value: 'GITHUB',
     href: 'https://github.com/KANISHK-PATIL',
     external: true,
   },
   {
     id: 'linkedin',
     label: 'LINKEDIN',
-    value: 'linkedin.com/in/kanishk-patil-157aa12b5',
+    value: 'LINKEDIN',
     href: 'https://www.linkedin.com/in/kanishk-patil-157aa12b5/',
     external: true,
   },
   {
     id: 'resume',
     label: 'RESUME',
-    value: 'https://docs.google.com/document/d/1BYGfzuVSrY3poNQk5xQTHzNGZ89Cw7EA/edit?usp=drive_link&ouid=105039577219804026089&rtpof=true&sd=true',
-    href: '#contact',
+    value: 'RESUME',
+    href: 'https://docs.google.com/document/d/1BYGfzuVSrY3poNQk5xQTHzNGZ89Cw7EA/edit?usp=drive_link&ouid=105039577219804026089&rtpof=true&sd=true',
     external: true,
   },
 ];
