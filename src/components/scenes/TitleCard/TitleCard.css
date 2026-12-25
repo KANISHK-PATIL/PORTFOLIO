@@ -1,0 +1,119 @@
+.title-card-scene {
+  position: relative;
+  width: 100%;
+  min-height: 88vh;
+  background: var(--crimson);
+  color: var(--paper);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(4.5rem, 10vh, 7rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+.title-card__halftone {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(11, 9, 8, 0.36) 1.8px, transparent 1.8px);
+  background-size: 11px 11px;
+  opacity: 0.52;
+  pointer-events: none;
+}
+
+.crumble-pillar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(68px, 14vw, 220px);
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform;
+}
+
+.crumble-pillar--left {
+  left: 0;
+}
+
+.crumble-pillar--right {
+  right: 0;
+}
+
+.crumble-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.debris-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.stone-shard {
+  position: absolute;
+  display: block;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  clip-path: polygon(10% 0%, 92% 14%, 100% 78%, 68% 100%, 0% 82%, 4% 28%);
+}
+
+.stone-shard--crimson {
+  background: var(--ink);
+  border-color: var(--paper);
+}
+
+.title-card__center {
+  position: relative;
+  z-index: 8;
+  text-align: center;
+  will-change: clip-path, transform;
+}
+
+.title-card__kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.3rem 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.title-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(3.8rem, 12vw, 10rem);
+  line-height: 0.86;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  text-shadow:
+    8px 8px 0 var(--ink),
+    -2px -2px 0 var(--ink);
+}
+
+.title-card__sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  color: var(--paper);
+  background: rgba(11, 9, 8, 0.78);
+  display: inline-block;
+  padding: 0.35rem 1.05rem;
+  margin-top: 1.4rem;
+  border-left: 4px solid var(--paper);
+}
+
+@media (max-width: 768px) {
+  .title-card-scene {
+    min-height: 70vh;
+  }
+
+  .crumble-pillar {
+    width: 48px;
+  }
+}
