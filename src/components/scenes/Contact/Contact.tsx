@@ -102,9 +102,6 @@ export function Contact() {
               >
                 <span className="contact-card__label">{item.label}</span>
                 <span className="contact-card__value">{item.value}</span>
-                {item.placeholderNote && (
-                  <span className="contact-card__note">{item.placeholderNote}</span>
-                )}
               </a>
             ))}
           </div>
