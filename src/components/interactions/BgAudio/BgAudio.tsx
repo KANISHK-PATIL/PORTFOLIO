@@ -74,7 +74,7 @@ export function BgAudio() {
       <audio
         ref={audioRef}
         src="/assets/audio/background.mp3"
-        preload="auto"
+        preload="none"
         onError={() => setMissing(true)}
       />
       <button

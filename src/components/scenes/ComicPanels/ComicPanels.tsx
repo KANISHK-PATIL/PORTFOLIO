@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { getChapterLabel } from '../../../data/portfolioData';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import './ComicPanels.css';
 
@@ -73,7 +74,7 @@ export function ComicPanels() {
     >
       <div className="panels-container">
         <header className="panels-header">
-          <span className="panels-chapter">05 / 07 // THE CHALLENGES</span>
+          <span className="panels-chapter">{getChapterLabel('missions')} // THE CHALLENGES</span>
           <h2 id="panels-heading" className="panels-title">
             HACKATHONS & LEADERSHIP
           </h2>

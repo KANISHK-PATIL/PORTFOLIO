@@ -21,11 +21,14 @@ export function ProjectDossier({
   useEffect(() => {
     if (!project) return;
 
+    const scrollY = window.scrollY;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKey);
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
+    window.dispatchEvent(new Event('dossier:lock'));
 
     requestAnimationFrame(() => closeBtnRef.current?.focus());
 
@@ -51,7 +54,12 @@ export function ProjectDossier({
 
     return () => {
       window.removeEventListener('keydown', handleKey);
+      document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
+      window.dispatchEvent(new Event('dossier:unlock'));
+      if (window.scrollY !== scrollY) {
+        window.scrollTo({ top: scrollY, behavior: 'auto' });
+      }
     };
   }, [project, onClose, reducedMotion]);
 
@@ -61,6 +69,7 @@ export function ProjectDossier({
     <div
       ref={overlayRef}
       className="dossier-backdrop"
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-labelledby={`dossier-title-${project.id}`}
@@ -71,6 +80,7 @@ export function ProjectDossier({
       <div
         ref={cardRef}
         className="dossier-card torn-paper"
+        data-lenis-prevent
         style={
           {
             '--project-accent': project.accent,

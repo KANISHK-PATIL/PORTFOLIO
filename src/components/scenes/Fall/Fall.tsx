@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SKILL_CATEGORIES } from '../../../data/portfolioData';
+import { SKILL_CATEGORIES, getChapterLabel } from '../../../data/portfolioData';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import './Fall.css';
 
@@ -112,7 +112,7 @@ export function Fall() {
 
       {/* Editorial Header */}
       <header className="fall-header">
-        <span className="fall-chapter">04 / 07 // THE TOOLBOX</span>
+        <span className="fall-chapter">{getChapterLabel('skills')} // THE TOOLBOX</span>
         <h2 id="fall-heading" className="fall-title">
           THE TOOLBOX
         </h2>

@@ -46,7 +46,14 @@ export function App() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    const onLock = () => lenis.stop();
+    const onUnlock = () => lenis.start();
+    window.addEventListener('dossier:lock', onLock);
+    window.addEventListener('dossier:unlock', onUnlock);
+
     return () => {
+      window.removeEventListener('dossier:lock', onLock);
+      window.removeEventListener('dossier:unlock', onUnlock);
       gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;

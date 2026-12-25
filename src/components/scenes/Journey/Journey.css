@@ -81,3 +81,17 @@
   line-height: 1.5;
   color: var(--ink-soft);
 }
+
+@media (max-width: 520px) {
+  .journey-item {
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .journey-stamp {
+    width: 36px;
+    height: 36px;
+    font-size: 1.05rem;
+  }
+}

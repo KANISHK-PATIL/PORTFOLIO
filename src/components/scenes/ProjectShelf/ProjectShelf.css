@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(5rem, 8vh, 6.25rem) clamp(1rem, 3.5vw, 3rem) clamp(2rem, 4vh, 3rem);
+  padding: clamp(5.75rem, 10vh, 7.25rem) clamp(1rem, 3.5vw, 3rem) clamp(2rem, 4vh, 3rem);
 }
 
 /* Layered Background Crimson Wall */
@@ -102,7 +102,7 @@
   z-index: var(--z-shelf);
   width: min(1160px, 100%);
   height: clamp(390px, 56vh, 520px);
-  margin: auto;
+  margin: clamp(1.25rem, 3vh, 2.5rem) auto auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;

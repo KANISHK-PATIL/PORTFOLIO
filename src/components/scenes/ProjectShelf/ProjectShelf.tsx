@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { PROJECTS, SHELF_PROJECTS, type ProjectItem } from '../../../data/portfolioData';
+import { PROJECTS, SHELF_PROJECTS, getChapterLabel, type ProjectItem } from '../../../data/portfolioData';
 import { useIsTouch } from '../../../hooks/useIsTouch';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import { InkedHandSvg } from '../../interactions/BottleInteraction/InkedHandSvg';
@@ -422,7 +422,7 @@ export function ProjectShelf() {
       {/* Editorial Scene Header (100% HTML text) */}
       <header className="shelf-scene__header">
         <div className="shelf-scene__chapter torn-paper">
-          <span>03 / 07 // THE EXPERIMENTS</span>
+          <span>{getChapterLabel('projects')} // THE EXPERIMENTS</span>
         </div>
         <h2 id="shelf-heading" className="shelf-scene__title">
           THE PROJECT SHELF

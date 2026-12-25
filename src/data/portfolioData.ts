@@ -32,6 +32,13 @@ export const CHAPTERS: ChapterMeta[] = [
   { id: 'contact', num: '14', act: 'ACT 04', label: '14 / 14', shortTitle: 'Contact' },
 ];
 
+export const TOTAL_CHAPTERS = CHAPTERS.length;
+
+export function getChapterLabel(id: string): string {
+  const ch = CHAPTERS.find((c) => c.id === id);
+  return ch ? `${ch.num} / ${String(TOTAL_CHAPTERS).padStart(2, '0')}` : '';
+}
+
 export interface ArchitectureNode {
   step: string;
   detail?: string;

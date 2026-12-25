@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { OWNER } from '../../../data/portfolioData';
+import { OWNER, getChapterLabel } from '../../../data/portfolioData';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import './About.css';
 
@@ -105,7 +105,7 @@ export function About() {
         {/* Left: Editorial Narrative Captions */}
         <div className="about-narrative">
           <div className="about-chapter torn-paper">
-            <span>02 / 07 // THE PERSON BEHIND THE CODE</span>
+            <span>{getChapterLabel('about')} // THE PERSON BEHIND THE CODE</span>
           </div>
 
           <div ref={leftCaptionRef} className="about-lead-box torn-paper">

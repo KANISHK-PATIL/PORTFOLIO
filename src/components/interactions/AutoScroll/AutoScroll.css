@@ -31,3 +31,12 @@
   font-size: 0.78rem;
   line-height: 1;
 }
+
+@media (max-width: 480px) {
+  .auto-scroll-btn {
+    padding: 0.34rem 0.65rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+}
