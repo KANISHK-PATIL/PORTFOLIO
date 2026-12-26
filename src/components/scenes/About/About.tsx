@@ -140,7 +140,7 @@ export function About() {
         {/* Right: User-Uploaded Illustrated Portrait at the Counter */}
         <div ref={characterRef} className="about-visual">
           <img
-            src="/assets/about/kanishk-portrait.webp"
+            src="/assets/about/kanishk-portrait.jpg"
             alt="Illustrated graphic-novel portrait of Kanishk standing behind a counter"
             className="about-portrait-img"
             loading="lazy"

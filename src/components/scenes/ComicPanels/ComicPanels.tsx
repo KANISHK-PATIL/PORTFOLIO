@@ -226,15 +226,15 @@ export function ComicPanels() {
           >
             <div className="story-panel__top">
               <span className="story-panel__tag">PANEL 04 // LEADERSHIP</span>
-              <span className="story-panel__code">SECTION A13</span>
+              <span className="story-panel__code">CLASS REPRESENTATIVE</span>
             </div>
             <h3 className="story-panel__heading">LEADING & COORDINATING</h3>
             <div className="story-panel__callout torn-paper">
               <strong>CLASS REPRESENTATIVE · TEAM LEAD</strong>
-              <span>Section A13 · Chitra Saathi</span>
+              <span>CLASS REPRESENTATIVE · Chitra Saathi</span>
             </div>
             <p className="story-panel__copy">
-              Serving as Class Representative for Section A13 at Ramdeobaba
+              Serving as Class Representative at Ramdeobaba
               University, Nagpur, and as Team Lead for Chitra Saathi.
             </p>
             <div className="story-panel__art" aria-hidden="true">

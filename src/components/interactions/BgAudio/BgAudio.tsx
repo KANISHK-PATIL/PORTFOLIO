@@ -15,14 +15,16 @@ export function BgAudio() {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-    audio.volume = 0.28;
+    audio.volume = 0.35;
     audio.loop = true;
 
     const removeUnlockListeners = () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('touchstart', unlock);
       window.removeEventListener('touchend', unlock);
       window.removeEventListener('click', unlock);
-      window.removeEventListener('pointerdown', unlock);
       window.removeEventListener('keydown', unlock);
+      window.removeEventListener('scroll', unlock);
     };
 
     const tryPlay = async () => {
@@ -33,7 +35,7 @@ export function BgAudio() {
         setPlaying(true);
         removeUnlockListeners();
       } catch {
-        // Mobile/desktop browser blocked autoplay until a valid user gesture
+        // Browser blocked autoplay until a valid user gesture
         setPlaying(false);
       }
     };
@@ -52,11 +54,12 @@ export function BgAudio() {
 
     void tryPlay();
 
-    // iOS Safari & Android Chrome often require touchend/click rather than pointerdown
+    window.addEventListener('pointerdown', unlock, { passive: true });
+    window.addEventListener('touchstart', unlock, { passive: true });
     window.addEventListener('touchend', unlock, { passive: true });
     window.addEventListener('click', unlock, { passive: true });
-    window.addEventListener('pointerdown', unlock, { passive: true });
     window.addEventListener('keydown', unlock);
+    window.addEventListener('scroll', unlock, { passive: true });
 
     return () => {
       removeUnlockListeners();

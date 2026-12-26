@@ -91,7 +91,7 @@ export const OWNER = {
   cgpa: '8.76',
   section: 'A13',
   year: '02',
-  role: 'Class Representative, Section A13',
+  role: 'Class Representative',
   facts: [
     { num: '02', label: 'YEAR' },
     { num: 'A13', label: 'SECTION' },

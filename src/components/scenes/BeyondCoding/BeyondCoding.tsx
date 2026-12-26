@@ -30,7 +30,7 @@ export function BeyondCoding() {
 
         <div className="beyond-art">
           <img
-            src="/assets/about/kanishk-portrait.webp"
+            src="/assets/about/kanishk-portrait.jpg"
             alt="Kanishk illustrated comic portrait"
             className="beyond-portrait"
             loading="lazy"

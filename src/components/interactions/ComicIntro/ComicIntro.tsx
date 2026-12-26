@@ -173,7 +173,7 @@ export function ComicIntro({ onComplete }: ComicIntroProps) {
       <div className="comic-intro__stage">
         <img
           ref={silRef}
-          src="/assets/about/kanishk-portrait.webp"
+          src="/assets/about/kanishk-portrait.jpg"
           alt=""
           className="comic-intro__silhouette"
           aria-hidden="true"
@@ -181,7 +181,7 @@ export function ComicIntro({ onComplete }: ComicIntroProps) {
         <div ref={portraitWrapRef} className="comic-intro__portrait-wrap">
           <img
             ref={portraitImgRef}
-            src="/assets/about/kanishk-portrait.webp"
+            src="/assets/about/kanishk-portrait.jpg"
             alt="Kanishk illustrated comic portrait"
             className="comic-intro__portrait"
           />

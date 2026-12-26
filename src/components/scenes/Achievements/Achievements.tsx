@@ -6,7 +6,7 @@ const RECORDS = [
   { stamp: 'HACKATHON', title: 'EchoSphere Hackathon', detail: 'Backend development and integration for EcoSphere (Team Winners4).' },
   { stamp: 'HACKATHON', title: 'Smart India Hackathon', detail: 'Team NIMBUS: Forecast bust detection under Problem Statement 26079.' },
   { stamp: 'CAMPUS BODY', title: 'GFG Website Contribution', detail: 'Full-stack work on the GeeksforGeeks campus body website.' },
-  { stamp: 'LEADERSHIP', title: 'Class Representative, Section A13', detail: 'Coordinating communication and team leadership across campus initiatives.' },
+  { stamp: 'LEADERSHIP', title: 'Class Representative', detail: 'Coordinating communication and team leadership across campus initiatives.' },
 ];
 
 export function Achievements() {

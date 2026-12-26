@@ -2,7 +2,7 @@ import './Journey.css';
 
 const MILESTONES = [
   { num: '01', title: 'B.Tech Computer Science', detail: 'Started at Ramdeobaba University, Nagpur.' },
-  { num: '02', title: 'Class Representative, Section A13', detail: 'Coordinating communication between faculty and peers.' },
+  { num: '02', title: 'Class Representative', detail: 'Coordinating communication between faculty and peers.' },
   { num: '03', title: 'GeeksforGeeks Campus Body', detail: 'Joined the technical campus body and collaborated with builders.' },
   { num: '04', title: 'GFG Website', detail: 'Contributed full-stack development to the campus body website.' },
   { num: '05', title: 'Hackathons', detail: 'Built under pressure at Smart India Hackathon, Bharatiya Antariksh Hackathon 2026, and EchoSphere Hackathon.' },
