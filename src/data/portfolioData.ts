@@ -178,7 +178,7 @@ export const CONTACT_LINKS = [
     id: 'resume',
     label: 'RESUME',
     value: 'RESUME',
-    href: 'https://docs.google.com/document/d/1BYGfzuVSrY3poNQk5xQTHzNGZ89Cw7EA/edit?usp=drive_link&ouid=105039577219804026089&rtpof=true&sd=true',
+    href: 'https://drive.google.com/drive/folders/1afMTavmogmJ5AhucDvaNNo8mdOGG3IMu?usp=sharing',
     external: true,
   },
 ];
